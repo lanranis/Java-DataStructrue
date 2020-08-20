@@ -22,7 +22,23 @@ public class SingleLinkedListDemo {
         List.addByOrder(hero4);
         List.addByOrder(hero3);
         List.addByOrder(hero3);
+        //显示链表
+        List.showList();
 
+        //测试修改节点的代码
+        System.out.println("修改后的链表情况~~");
+        HeroNode newHeroNode = new HeroNode(5,"卢卢","麒麟");
+        List.update(newHeroNode);
+        //显示链表
+        List.showList();
+
+        //测试删除节点的代码
+        System.out.println("删除后的链表情况~~");
+        List.delete(4);
+        List.delete(2);
+        List.delete(4);
+        List.delete(1);
+        List.delete(3);
         //显示链表
         List.showList();
     }
@@ -32,10 +48,10 @@ class SingleLinkedList{
     //先初始化一个头节点，头节点不要动
     private HeroNode head = new HeroNode(0,"","");
 
-    //添加节点到单向链表
-    //思路：当不考虑编号顺序时
-    //1.找到当前链表的最后节点
-    //2.将最后这个节点的next指向新的节点
+//    一：添加节点到单向链表
+//    思路：当不考虑编号顺序时
+//    1.找到当前链表的最后节点
+//    2.将最后这个节点的next指向新的节点
     public void add(HeroNode heroNode){
 
         //因为head节点不能动，所有我们需要一个辅助遍历 temp
@@ -53,8 +69,8 @@ class SingleLinkedList{
        temp.next = heroNode;
     }
 
-    //第二种方式再添加英雄时，根据排名将英雄插入到指定位置
-    //如果有这个排名，这添加失败，并给出提示
+//    二：第二种方式再添加英雄时，根据排名将英雄插入到指定位置
+//    如果有这个排名，这添加失败，并给出提示
     public void addByOrder(HeroNode heroNode){
         HeroNode temp = head;
         boolean flag = false; //标识添加的英雄编号是否存在
@@ -102,7 +118,54 @@ class SingleLinkedList{
 
         }
     }
+
+    //三：修改节点的信息，根据no编号来修改，即no编号不能修改
+    //根据 newHeroNode 的no来修改
+    public void update(HeroNode newHeroNode){
+        //判断链表是否为空
+        if (head.next == null){
+            System.out.println("链表为空~~");
+            return;
+        }
+        HeroNode temp = head.next;
+        while(true){
+            if(temp == null){
+                System.out.println("没有找到要编号为" + newHeroNode.no +"修改的节点~~");
+                break; //表示链表遍历结束
+            }
+            if(temp.no == newHeroNode.no){
+                temp.name = newHeroNode.name;
+                temp.nickName = newHeroNode.nickName;
+                return;
+            }
+            temp = temp.next;
+        }
+    }
+
+
+    //四：删除节点信息
+    //使用辅助节点找到待删除节点的前一个节点
+    //说明在比较时，是temp.next.no 和 删除的节点的no比较
+    public void delete(int no){
+        HeroNode temp = head;
+        if(head.next == null){
+            System.out.println("链表为空~~");
+            return;
+        }
+        while(true){
+            if(temp.next == null){
+                System.out.println("链表中没有要删除编号 "+ no +"的节点~~");
+               break;
+            }
+            if(temp.next.no == no){
+                temp.next = temp.next.next;
+                break;
+            }
+            temp = temp.next;
+        }
+    }
 }
+
 
 //定义HeroNode，每个HeroNode 对象就是一个节点
 class HeroNode{
