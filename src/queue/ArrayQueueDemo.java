@@ -50,7 +50,6 @@ public class ArrayQueueDemo {
                 default:break;
             }
         }
-
     }
 }
 
