@@ -8,9 +8,10 @@ public class SingleLinkedListDemo {
         System.out.println("测试链表代码~~");
         //  创建节点
         HeroNode hero1 = new HeroNode(1,"宋江","及时雨");
-        HeroNode hero2 = new HeroNode(2,"卢俊义","玉麒麟");
-        HeroNode hero3 = new HeroNode(3,"吴用","智多星");
-        HeroNode hero4 = new HeroNode(4,"林冲","豹子头");
+        HeroNode hero2 = new HeroNode(4,"卢俊义","玉麒麟");
+        HeroNode hero3 = new HeroNode(7,"吴用","智多星");
+        HeroNode hero4 = new HeroNode(9,"林冲","豹子头");
+
 
         //1.  创建单向链表
         SingleLinkedList List = new SingleLinkedList();
@@ -55,6 +56,26 @@ public class SingleLinkedListDemo {
         //八.  从头到尾打印链表（逆序打印单链表） 【百度】
         System.out.println("逆序打印单链表，没有改变链表的结构");
         List.reversePrint(List.getHead());
+
+        //九.  合并两个有序的单链表，合并之后的链表依然有序
+        System.out.println("合并两个有序的单链表，合并之后的链表依然有序");
+        //创建节点
+        HeroNode hero5 = new HeroNode(2,"公孙胜","入云龙");
+        HeroNode hero6 = new HeroNode(8,"关胜","大刀");
+        HeroNode hero7 = new HeroNode(11,"花荣","小李广");
+        HeroNode hero8 = new HeroNode(4,"柴进","小旋风");
+        //创建单链表
+        SingleLinkedList List2 = new SingleLinkedList();
+        List2.addByOrder(hero5);
+        List2.addByOrder(hero6);
+        List2.addByOrder(hero7);
+        List2.addByOrder(hero8);
+        System.out.println("测试第二个单链表");
+        List2.showList();
+        //对链表进行合并
+        List2.mergeList(List.getHead(),List2.getHead());
+        System.out.println("合并后的链表~~");
+        List2.showList();
     }
 }
 
@@ -260,6 +281,47 @@ class SingleLinkedList{
         }
     }
 
+    //九.  合并两个有序的单链表，合并之后的链表依然有序
+    public void mergeList(HeroNode head1,HeroNode head2){
+        //当链表List2为空时
+        if (head2.next == null) {
+            head2.next = head1.next;
+            return;
+        }
+        if(head1.next == null){
+            return;
+        }
+        //创建一个辅助链表和两个辅助节点
+        HeroNode merge = new HeroNode(0,"","");
+        HeroNode cur1 = head1.next;
+        HeroNode cur2 = head2.next;
+        HeroNode temp = merge;
+
+        while (true){
+            //当两个链表的当前节点都不为空
+            if(cur1.next != null && cur2.next != null) {
+                if (cur1.no < cur2.no) {
+                    temp.next = cur1;
+                    cur1 = cur1.next;
+                } else {
+                    temp.next = cur2;
+                    cur2 = cur2.next;
+                }
+                temp = temp.next;
+            }
+            //List1链表的当前节点到底
+            else if(cur1.next ==null && cur2.next !=null){
+                temp.next = cur2;
+                break;
+            }
+            //List2链表的当前节点到底
+            else if(cur2.next ==null && cur1.next !=null){
+                temp.next = cur1;
+                break;
+            }
+        }
+        head2.next = merge.next;
+    }
 
     //  显示遍历链表
     public void showList(){
