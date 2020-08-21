@@ -1,57 +1,68 @@
 package linkedList;
 
+import java.util.Queue;
+import java.util.Stack;
+
 public class SingleLinkedListDemo {
     public static void main(String[] args) {
         System.out.println("测试链表代码~~");
-        //创建节点
+        //  创建节点
         HeroNode hero1 = new HeroNode(1,"宋江","及时雨");
         HeroNode hero2 = new HeroNode(2,"卢俊义","玉麒麟");
         HeroNode hero3 = new HeroNode(3,"吴用","智多星");
         HeroNode hero4 = new HeroNode(4,"林冲","豹子头");
 
-        //创建单向链表
+        //1.  创建单向链表
         SingleLinkedList List = new SingleLinkedList();
 //        List.add(hero1);
 //        List.add(hero2);
 //        List.add(hero3);
 //        List.add(hero4);
 
-        //按照编号顺序加入
+        //2.  按照编号顺序加入
         List.addByOrder(hero1);
         List.addByOrder(hero2);
         List.addByOrder(hero4);
         List.addByOrder(hero3);
         List.addByOrder(hero3);
-        //显示链表
+        //  显示链表
         List.showList();
 
-        //测试修改节点的代码
+        //3.  测试修改节点的代码
         System.out.println("修改后的链表情况~~");
         HeroNode newHeroNode = new HeroNode(5,"卢卢","麒麟");
         List.update(newHeroNode);
-        //显示链表
         List.showList();
 
-        //测试删除节点的代码
-        System.out.println("删除后的链表情况~~");
-        List.delete(4);
-        List.delete(2);
-        List.delete(4);
-        List.delete(1);
-        List.delete(3);
-        //显示链表
+        //4.  测试删除节点的代码
+//        System.out.println("删除后的链表情况~~");
+//        List.delete(4);
+//        List.delete(2);
+//        List.showList();
+
+        //5.  测试获取链表长度
+        System.out.println("链表长度为："+List.getLength(List.getHead()));
+
+        //6.  查找单链表中的倒数第k个节点 【新浪】
+        HeroNode res = List.findLastIndexNode(List.getHead(),3);
+        System.out.println("查找单链表中的倒数第k个节点 res="+res);
+
+        //7.  单链表的反转 【腾讯】
+        System.out.println("单链表反转：");
+        List.reverseList();
         List.showList();
     }
 }
 
 class SingleLinkedList{
-    //先初始化一个头节点，头节点不要动
+    //  先初始化一个头节点，头节点不要动
     private HeroNode head = new HeroNode(0,"","");
 
-//    一：添加节点到单向链表
-//    思路：当不考虑编号顺序时
-//    1.找到当前链表的最后节点
-//    2.将最后这个节点的next指向新的节点
+    //  一：添加节点到单向链表
+    /*思路：当不考虑编号顺序时
+      1.找到当前链表的最后节点
+      2.将最后这个节点的next指向新的节点
+    */
     public void add(HeroNode heroNode){
 
         //因为head节点不能动，所有我们需要一个辅助遍历 temp
@@ -69,8 +80,8 @@ class SingleLinkedList{
        temp.next = heroNode;
     }
 
-//    二：第二种方式再添加英雄时，根据排名将英雄插入到指定位置
-//    如果有这个排名，这添加失败，并给出提示
+    //  二：第二种方式再添加英雄时，根据排名将英雄插入到指定位置
+    /*  如果有这个排名，这添加失败，并给出提示*/
     public void addByOrder(HeroNode heroNode){
         HeroNode temp = head;
         boolean flag = false; //标识添加的英雄编号是否存在
@@ -99,28 +110,8 @@ class SingleLinkedList{
         }
     }
 
-    //显示遍历链表
-    public void showList(){
-        //判断链表是否为空
-        if(head.next == null){
-            System.out.println("链表为空~~");
-            return;
-        }
-        HeroNode temp = head;
-        while(true){
-            if(temp.next == null){
-                break;
-            }
-            //将temp后移
-            temp = temp.next;
-            //输出节点信息
-            System.out.println(temp.toString());
-
-        }
-    }
-
-    //三：修改节点的信息，根据no编号来修改，即no编号不能修改
-    //根据 newHeroNode 的no来修改
+    //  三：修改节点的信息，根据no编号来修改，即no编号不能修改
+    /*  根据 newHeroNode 的no来修改  */
     public void update(HeroNode newHeroNode){
         //判断链表是否为空
         if (head.next == null){
@@ -142,10 +133,11 @@ class SingleLinkedList{
         }
     }
 
-
-    //四：删除节点信息
-    //使用辅助节点找到待删除节点的前一个节点
-    //说明在比较时，是temp.next.no 和 删除的节点的no比较
+    //  四：删除节点信息
+    /*
+    使用辅助节点找到待删除节点的前一个节点
+    说明在比较时，是temp.next.no 和 删除的节点的no比较
+    */
     public void delete(int no){
         HeroNode temp = head;
         if(head.next == null){
@@ -164,10 +156,117 @@ class SingleLinkedList{
             temp = temp.next;
         }
     }
+
+    //  五：获取单链表节点的个数（如果是带头结点的链表，需求不统计头节点）
+    /*
+     head   链表的头节点
+     return 返回有效节点的个数
+    */
+    public static int getLength(HeroNode head){
+        if(head.next == null){
+            return 0;
+        }
+        HeroNode temp = head;
+        int res = 0;
+        while(true){
+            if(temp.next == null){
+                return res;
+            }
+            res++;
+            temp = temp.next;
+        }
+    }
+
+    //  六：查找单链表中的倒数第k个节点【新浪】
+    /*思路
+     1.编写一个方法，接收head节点，同时接收一个index
+     2.index 表示倒数第index个节点
+     3.先把链表从头到尾遍历，得到链表长度  getLength
+     4.得到size后，从链表的第一个开始遍历 size-index 个 ，就可以得到
+     5.如果找到，返回该节点，否则返回空
+     */
+    public static HeroNode findLastIndexNode(HeroNode head,int index){
+        //链表为空，返回null
+        if(head.next == null){
+            return  null;
+        }
+        int size = getLength(head);
+        //第二次遍历，size -index 位置，就是倒数第k个节点
+        //先做一个index校验
+        if(index <= 0 || index >size){
+            return null;
+        }
+        //给辅助变量赋值
+        HeroNode cur = head.next;
+        for (int i = 0; i < size - index; i++) {
+            cur = cur.next;
+        }
+        return cur;
+    }
+
+    //七.  单链表的反转 【腾讯】
+    /*思路
+     1.先定义一个节点 reverseHead = newHeroNode();
+     2.从头到尾遍历原来的链表，每遍历一个节点，就将其取出，并放在新的链表的最前端
+     3.原来的链表的head.next = reverseHead.next
+    */
+    public void reverseList(){
+        //如果当前链表为空，或者只有一个节点，无需反转直接返回
+        if(head.next == null || head.next.next == null){
+            return;
+        }
+        //定义一个辅助变量，遍历原来的链表
+        HeroNode cur = head.next;
+        HeroNode next = null;  //指向当前节点[cur]的下一个节点
+        HeroNode reverseHead = new HeroNode(0,"","");
+        //遍历原来的链表，每遍历一个节点，将其取出放在新的链表reverseHead的最前端
+        while(cur != null){
+            next = cur.next;            //1.先暂时保存当前节点的下一个节点
+            cur.next = reverseHead.next;//2.将cur这个节点指向新的链表reverseHead的下一个节点
+            reverseHead.next =cur;      //3.将reverseHead这个节点指向旧链表的当前节点
+            cur =next;                  //4.让cur后移
+        }
+        //将head.next 指向reverseHead。next，实现单链表反转
+        head.next = reverseHead.next;
+    }
+
+    //八.  从头到尾打印链表 【百度】
+    /*思路
+     1.要求：逆序打印单链表
+     2.方式1：先将单链表进行反转，然后再遍历即可，但是这样做会破坏原来的单链表的结构
+     3.方式2：可以利用栈这个数据结构，将各个节点压入到栈中，然后利用栈的先进后出的特点，实现逆序打印
+    **/
+    //使用方式2进行遍历：
+    Queue<String> q ;
+    Stack<String> stack = new Stack<String>();
+
+    //  显示遍历链表
+    public void showList(){
+        //判断链表是否为空
+        if(head.next == null){
+            System.out.println("链表为空~~");
+            return;
+        }
+        HeroNode temp = head;
+        while(true){
+            if(temp.next == null){
+                break;
+            }
+            //将temp后移
+            temp = temp.next;
+            //输出节点信息
+            System.out.println(temp.toString());
+        }
+        System.out.println(" ");
+    }
+
+    //  返回头节点
+    public HeroNode getHead(){
+        return head;
+    }
 }
 
-
-//定义HeroNode，每个HeroNode 对象就是一个节点
+//  定义HeroNode，每个HeroNode 对象就是一个节点
 class HeroNode{
     public int no;
     public String name;
