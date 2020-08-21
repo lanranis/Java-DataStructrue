@@ -48,9 +48,13 @@ public class SingleLinkedListDemo {
         System.out.println("查找单链表中的倒数第k个节点 res="+res);
 
         //7.  单链表的反转 【腾讯】
-        System.out.println("单链表反转：");
-        List.reverseList();
-        List.showList();
+//        System.out.println("单链表反转：");
+//        List.reverseList();
+//        List.showList();
+
+        //八.  从头到尾打印链表（逆序打印单链表） 【百度】
+        System.out.println("逆序打印单链表，没有改变链表的结构");
+        List.reversePrint(List.getHead());
     }
 }
 
@@ -230,15 +234,32 @@ class SingleLinkedList{
         head.next = reverseHead.next;
     }
 
-    //八.  从头到尾打印链表 【百度】
+    //八.  从头到尾打印链表（逆序打印单链表） 【百度】
     /*思路
      1.要求：逆序打印单链表
      2.方式1：先将单链表进行反转，然后再遍历即可，但是这样做会破坏原来的单链表的结构
      3.方式2：可以利用栈这个数据结构，将各个节点压入到栈中，然后利用栈的先进后出的特点，实现逆序打印
     **/
-    //使用方式2进行遍历：
-    Queue<String> q ;
-    Stack<String> stack = new Stack<String>();
+    //  使用方式2进行遍历：
+    public void reversePrint(HeroNode head){
+        if(head.next == null){
+            return ;  //空表，不能打印
+        }
+        //创建一个栈，将各个节点压入栈
+        Stack<HeroNode> stack = new Stack<HeroNode>();
+        HeroNode cur = head.next;
+        //将链表的所有节点压入栈
+        while( cur != null){
+            stack.push(cur);
+            cur = cur.next;
+        }
+        //将栈中的节点进行打印
+        while(stack.size()>0){
+            //pop 弹出栈最顶端的元素
+            System.out.println(stack.pop());
+        }
+    }
+
 
     //  显示遍历链表
     public void showList(){
