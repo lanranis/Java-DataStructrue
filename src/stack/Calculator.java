@@ -2,7 +2,7 @@ package stack;
 
 public class Calculator {
     public static void main(String[] args) {
-        String expression = "5-2*6+1-2-4*4";
+        String expression = "1000+2*3-2*2-1";
         //创建两个栈，一个数栈，一个符号栈
         ArrayStack2 numStack = new ArrayStack2(10);
         ArrayStack2 operStack = new ArrayStack2(10);
@@ -13,6 +13,7 @@ public class Calculator {
         int res = 0 ;
         char ch = ' ';
         int flag = 0;
+        String keepNum = "";
         while(true){
             //substring()方法 返回字符串的子字符串（int beginIndex（包括）,int endIndex(不包括)）
             ch = expression.substring(index,index+1).charAt(0);//charAt返回指定索引处的字符
@@ -40,8 +41,25 @@ public class Calculator {
                 }
                 flag = 0;
             }
-            else {
-                    numStack.push(ch-48);
+            else {//如果是数，处理多位数
+                    //numStack.push(ch-48);
+                //处理多位数思路：
+
+                keepNum += ch;
+                System.out.println("1."+keepNum);
+                //如果ch已经是expression的最后一位，就直接入栈
+                if (index == expression.length() - 1) {
+                    numStack.push(Integer.parseInt(keepNum));
+                }
+                else{
+                    //表示下一个字符是操作符
+                    if(operStack.isOper(expression.substring(index+1,index+2).charAt(0))){
+                        numStack.push(Integer.parseInt(keepNum));
+                        System.out.println("2."+keepNum);
+                        keepNum = "";
+                    }
+                }
+
             }
             //判断是否扫描到最后
             index++;
