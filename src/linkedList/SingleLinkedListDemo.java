@@ -303,7 +303,8 @@ class SingleLinkedList{
                 if (cur1.no < cur2.no) {
                     temp.next = cur1;
                     cur1 = cur1.next;
-                } else {
+                }
+                else {
                     temp.next = cur2;
                     cur2 = cur2.next;
                 }
