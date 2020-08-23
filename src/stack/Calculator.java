@@ -52,7 +52,7 @@ public class Calculator {
                     numStack.push(Integer.parseInt(keepNum));
                 }
                 else{
-                    //表示下一个字符是操作符
+                    //表示下一个字符是操作符,则将多位数 keepNum 入栈
                     if(operStack.isOper(expression.substring(index+1,index+2).charAt(0))){
                         numStack.push(Integer.parseInt(keepNum));
                         System.out.println("2."+keepNum);
