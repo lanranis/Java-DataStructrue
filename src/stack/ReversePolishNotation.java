@@ -32,6 +32,14 @@ public class ReversePolishNotation {
         res = calculate(rpnList);
         System.out.println(expression+" 计算的结果 = "+res);
 
+        //测试3
+        //通过中缀转后缀表达式后再进行计算
+        expression = "4*5-8+60+8/2";
+        List<String> infix  = SuffixExpression.getInfixList(expression);
+        List<String> suffix = SuffixExpression.getSuffix(infix);
+        rpnList = getListString(suffixExpression);
+        res = calculate(rpnList);
+        System.out.println(expression+" = "+res);
     }
 
     //将一个逆波兰表达式，依次将数据和运算符 放入 ArrayList 中

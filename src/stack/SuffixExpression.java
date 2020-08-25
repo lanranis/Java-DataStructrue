@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Stack;
 
+//  中缀表达式转后缀表达式
 public class SuffixExpression {
     public static void main(String[] args) {
 
@@ -25,33 +26,33 @@ public class SuffixExpression {
 
         //遍历list
         for(String item : list){
-            System.out.println(item);
-            //如果是一个数，加入 s2
-            if(item.matches("\\d+")){
+            //1.如果是一个数，直接加入 s2
+            if(item.matches("\\d+")){//正则表达式，表示多位数
                 s2.add(item);
             }
+            //2.如果是右括号，直接加入 s1
             else if(item.equals("(")){
                 s1.push(item);
             }
+            //3.如果是右括号“）”，则依次弹出s1栈顶的运算符，并压入 s2，直到遇到左括号为止，将这一对括号丢弃
             else if(item.equals(")")){
-                //若是右括号“）”，则依次弹出s1栈顶的运算符，并压入s2，直到遇到左括号为止，将这一对括号丢弃
                 while(!s1.peek().equals("(")){
                     s2.add(s1.pop());
                 }
                 //将左括号出栈
                 s1.pop();
             }
+            //4.如果是运算符
             else{
-                //当item的优先级小于或等于栈顶运算符，将s1栈顶的运算符弹出并压入s2中
-                while(s1.size() != 0 && priority(s1.peek()) >= priority(item)) {
+                //当 item 的优先级小于或等于栈顶运算符，将 s1 栈顶的运算符弹出并压入 s2 中
+                while(s1.size() != 0 && priority(item) <= priority(s1.peek())) {
                     s2.add(s1.pop());
                 }
-                //将 item 压入栈
+                //最后将 item 压入栈
                 s1.push(item);
             }
         }
-        //将s1中剩余的运算符压入s2
-
+        //将 s1 中剩余的运算符压入 s2
         while(s1.size() != 0) {
             s2.add(s1.pop());
         }
@@ -98,5 +99,4 @@ public class SuffixExpression {
         }
         return list;
     }
-
 }
