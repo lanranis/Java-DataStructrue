@@ -7,13 +7,13 @@ import java.util.Date;
 public class InsertSort {
     public static void main(String[] args) {
         //int arr[] = {1,4,-1,9,0};
-        int arr[] = new int[800000];
-        for (int i = 0; i <800000; i++) {
+        int arr[] = new int[80000];
+        for (int i = 0; i <80000; i++) {
             arr[i] = (int)(Math.random() * 8000000);//生成一个[0,800000)的数
         }
 
         Date date1 = new Date();
-        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("HH:mm:ss");
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("HH:mm:ss:SSS");
         String date1Str = simpleDateFormat.format(date1);
         System.out.println("开始时间："+date1Str);
 
@@ -32,7 +32,7 @@ public class InsertSort {
 
         for (int i = 1; i < arr.length; i++) {
              insertValue = arr[i];
-             insertIndex = i-1;
+             insertIndex = i-1; //[0,i-1] 就是当前的有序表
 
             //查找插入的位置，找到小于 insertValue 值的后一位的位置
             while (insertIndex >= 0 && insertValue < arr[insertIndex]) {
