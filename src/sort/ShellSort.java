@@ -7,9 +7,9 @@ import java.util.Date;
 public class ShellSort {
     public static void main(String[] args) {
         int[] arr2 = {8,9,1,7,2,3,5,4,6,0};
-        int[] arr = new int[80000];
-        for (int i = 0; i <80000; i++) {
-            arr[i] = (int)(Math.random() * 800000);//生成一个[0,800000)的数
+        int[] arr = new int[8000000];
+        for (int i = 0; i <8000000; i++) {
+            arr[i] = (int)(Math.random() * 80000000);//生成一个[0,800000)的数
         }
 
         Date date1 = new Date();

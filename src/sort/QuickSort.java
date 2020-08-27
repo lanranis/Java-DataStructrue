@@ -7,9 +7,9 @@ import java.util.Date;
 public class QuickSort {
     public static void main(String[] args) {
         //int[] arr = {1,5,2,9,4,11,-1};
-        int[] arr = new int[80000];
-        for (int i = 0; i <80000; i++) {
-            arr[i] = (int)(Math.random() * 800000);//生成一个[0,800000)的数
+        int[] arr = new int[8000000];
+        for (int i = 0; i <8000000; i++) {
+            arr[i] = (int)(Math.random() * 80000000);//生成一个[0,800000)的数
         }
         Date date1 = new Date();
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("HH:mm:ss:SSS");
