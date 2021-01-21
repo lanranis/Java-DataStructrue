@@ -32,17 +32,15 @@ public class SelectSort {
         int minIndex; //表示遍历到最小值的下标
 
         //选择排序时间复杂度：O(n^2)
-        for (int i = 0; i < arr.length - 1; i++) {
+        for (int i = 0; i < arr.length - 1; i++) { //arr.length - 1 表示的是比较次数
             min = arr[i];
             minIndex = i;
-            for (int j = i+1; j < arr.length; j++) {
-
-                if(min > arr[j]){
+            for (int j = i+1; j < arr.length; j++) { // arr.length 表示的是比较的数组结尾
+                if(arr[j] < min){
                     min = arr[j];
                     minIndex = j;
                 }
             }
-            //对内容进行交换
             arr[minIndex] = arr[i];
             arr[i] = min;
         }

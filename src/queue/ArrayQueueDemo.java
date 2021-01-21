@@ -96,7 +96,9 @@ class ArrayQueue{
             throw new RuntimeException("队列空，不能取数据~");
         }
         front++;
-        return arr[front];
+        int temp = arr[front];
+        arr[front] = 0;
+        return temp;
     }
 
     //显示队列的所有数据

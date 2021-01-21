@@ -70,7 +70,7 @@ class CircleArray{
 
     //判断队列是否满
     public boolean isFull(){
-        return (rear + 1) %maxSize == front;
+        return (rear + 1) % maxSize == front;
     }
 
     //判断队列是否空
@@ -84,7 +84,7 @@ class CircleArray{
             System.out.println("队列满，不能加入数据~");
             return;
         }
-            arr[rear] = n;
+        arr[rear] = n;
         //将rear后移，这里必须考虑取模
         rear = (rear + 1) % maxSize;
     }
@@ -130,6 +130,4 @@ class CircleArray{
         }
         return arr[front];
     }
-
-
 }
